@@ -1,0 +1,29 @@
+{% extends 'shopapp/base.html' %}
+{% block title %}
+   Orders_list
+{% endblock %}
+<br/>
+{% block body %}
+   <h1>Все заказы: </h1>
+{{now}}
+   {% if orders %}
+        <div>
+            {% for order in orders %}
+                <div>
+                    <br><h4>Заказ  #{{ order.id }} от {{ order.created_at }}</h4>
+                    <p>Покупатель: {{ order.client.name }}<br></p>
+                    <div>
+                         Продукты в заказе:
+                            <ul>
+                                {{ order.products.name }}
+                            </ul>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <h3>No orders yet</h3>
+
+
+    {% endif %}
+{% endblock %}

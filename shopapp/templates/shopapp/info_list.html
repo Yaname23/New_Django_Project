@@ -1,0 +1,49 @@
+{% extends 'shopapp/base.html' %}
+{% block title %}
+   Info_list
+{% endblock %}
+<br/>
+{% block body %}
+
+
+{{now}}
+
+
+
+
+<h2>Заказы за последнюю неделю</h2>
+<ul>
+    {% for order in orders_week %}
+        <li><h4>Покупатель: {{ order.client.name }}</h4>
+            <p>   Купленные продукты: {{ order.products.name }}  </p>
+
+    {% endfor %}
+</ul>
+
+<br><h2>Заказы за последний месяц</h2>
+<ul>
+    {% for order in orders_month %}
+        <li><h4>Покупатель: {{ order.client.name }}</h4>
+            <p>   Купленные продукты: {{ order.products.name }}  </p>
+
+        </li>
+
+    {% empty %}
+        <li>Нет заказанных продуктов за месяц</li>
+    {% endfor %}
+</ul>
+
+<h2>Заказы за последний год</h2>
+<ul>
+    {% for order in orders_year %}
+        <li><h4>Покупатель: {{ order.client.name }}</h4>
+            <p>   Купленные продукты: {{ order.products.name }}  </p>
+
+
+        </li>
+    {% endfor %}
+
+</ul>
+<br><br><br>
+
+{% endblock %}
